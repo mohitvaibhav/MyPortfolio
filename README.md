@@ -2,12 +2,12 @@
 
 Forma serves a professional portfolio in an interactive Explore view and a compact Recruiter view. The hosted application uses a Cloudflare Worker, a D1 relational database, a private R2 bucket and the Sites sign-in gateway. The downloadable application includes a loopback development server backed by SQLite and a private media directory. The frontend uses server-rendered HTML, CSS and native JavaScript modules. A custom WebGL renderer draws the interactive sculpture on demand.
 
-Alex Morgan, the portrait, institutions, experience, projects, credentials and CV are fictional demonstration material. The owner can replace or remove each entry in the studio. The sample profile leaves personal GitHub and LinkedIn URLs empty. Enter your own URLs to display those links.
+New installations start with Mohit Vaibhav Ram Prattipati’s portfolio. The six PDFs in `certificates/` are linked to their corresponding education, sports, volunteering and Forage records. Upload a résumé through the owner studio when one is ready.
 
 ## Open the hosted studio
 
 1. Open `/admin` on the deployed portfolio and sign in with the ChatGPT account that owns the Site.
-2. Under **Content → Portfolio profile**, edit your name, photo, headline, availability, location, institution, interests, email, links and accent colour. Turn off the sample disclosure after replacing the fictional content.
+2. Under **Content → Portfolio profile**, edit your name, photo, headline, availability, location, institution, interests, email, links and accent colour.
 3. Upload documents or artwork under **Media**. Each file starts private. Use the media selector in an entry to attach it.
 4. **Save draft** keeps the current live version. **Preview drafts** opens an owner-only preview, including unpublished entries and sections. **Publish** replaces the live version. A published entry appears to visitors when its section is also published.
 5. Use **Sections** to add a custom section, rename or hide a section, or reorder sections. Drag rows or use the keyboard-accessible Earlier and Later buttons. The background index follows the section order. Recruiter view presents the full ordered list.
@@ -52,7 +52,7 @@ Set hosted values in the Site runtime environment. Deploy a version after changi
 
 ## Data and permissions
 
-The migration in `drizzle/` defines the schema. Append a migration and journal entry for future changes. New databases seed demonstration content once, in a transaction. A stored initialization marker keeps removed sample records from reappearing.
+The migration in `drizzle/` defines the schema. Append a migration and journal entry for future changes. New databases initialize once from `src/initial-content.mjs` and copy the bundled certificates into media storage. Existing databases keep their saved drafts, uploads and publication settings.
 
 | Record | Purpose |
 | --- | --- |
@@ -99,7 +99,7 @@ The application stores file bytes in object storage and only metadata in the dat
 | `web/admin.js`, `web/fields.js`, `web/backup.js` | Owner studio, schema-driven forms and portable backups |
 | `src/router.mjs`, `src/data.mjs` | Request handling, identity, read views and content transactions |
 | `src/media.mjs`, `src/restore.mjs` | Private storage delivery and transactional restore |
-| `src/github.mjs`, `src/seed.mjs` | Optional live GitHub integration and fictional seed documents |
+| `src/github.mjs`, `src/seed.mjs` | Optional live GitHub integration and initial portfolio content |
 | `scripts/`, `drizzle/`, `test/` | Local runtime, packaging, migrations and automated verification |
 
 The initial sculpture, three project covers and portrait are generated sample artwork. The bundled QR encoder is qrcode-generator 2.0.4 by Kazuhiko Arase, licensed under MIT. Its attribution is retained in `web/qr.js` and `THIRD-PARTY-LICENSES.txt`.

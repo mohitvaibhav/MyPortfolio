@@ -26,10 +26,15 @@ async function collect(dir) {
   }
 }
 await collect("web");
+const certificates = {};
+for (const { file } of (await import("../src/initial-content.mjs")).initialCertificates) {
+  certificates[file] = (await fs.readFile(path.join(root, "certificates", file))).toString("base64");
+}
 const modules = [
   "web/fields.js",
   "web/ui.js",
   "web/views.js",
+  "src/initial-content.mjs",
   "src/seed.mjs",
   "src/data.mjs",
   "src/media.mjs",
@@ -46,7 +51,12 @@ const parts = await Promise.all(
 );
 const end = `const builtAssets=${JSON.stringify(assetMap)};
 function asset(path,method){const a=builtAssets[path];if(!Array.isArray(a))return null;return new Response(method==='HEAD'?null:(Uint8Array.fromBase64?Uint8Array.fromBase64(a[1]):Uint8Array.from(atob(a[1]),c=>c.charCodeAt(0))),{headers:{'content-type':a[0],'cache-control':'public, max-age=0, must-revalidate','x-content-type-options':'nosniff'}})}
-export default {fetch:handler(asset)};`;
+const certificateBytes = ${JSON.stringify(certificates)};
+function readInitialCertificate(file) {
+  const b64 = certificateBytes[file];
+  return Uint8Array.fromBase64 ? Uint8Array.fromBase64(b64) : Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+}
+export default {fetch:handler(asset,readInitialCertificate)};`;
 await fs.mkdir("dist/server", { recursive: true });
 await fs.writeFile("dist/server/index.js", parts.join("\n") + "\n" + end);
 await fs.cp("web", "dist/client", { recursive: true });

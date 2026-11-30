@@ -53,7 +53,8 @@ test("SSR, static-free recruiter mode, shareable routes, QR entry point and miss
   const explore = await (await call("/")).text(),
     recruiter = await (await call("/?mode=recruiter")).text();
   assert.match(explore, /class="scene"/);
-  assert.match(explore, /Fictional sample portfolio/);
+  assert.match(explore, /Mohit Vaibhav Ram Prattipati/);
+  assert.doesNotMatch(explore, /Fictional sample portfolio/);
   assert.match(recruiter, /RECRUITER VIEW/);
   assert.doesNotMatch(recruiter, /class="scene"/);
   assert.match(explore, /data-qr/);
@@ -208,6 +209,12 @@ test("private file, draft references, live download, range, replace, revocation 
   );
 });
 test("published résumé selection revokes the previous document and counts downloads", async () => {
+  const previous = await rawUpload("earlier.pdf", samplePdf());
+  await asJson(post("entry", {
+    section_id: "resume", action: "publish",
+    data: { title: "Earlier résumé", document: previous.id },
+  }));
+  assert.equal((await call("/media/" + previous.id)).status, 200);
   const doc = await rawUpload("targeted.pdf", samplePdf(true));
   await asJson(
     post("entry", {
@@ -216,7 +223,7 @@ test("published résumé selection revokes the previous document and counts down
       data: { title: "Targeted résumé", document: doc.id },
     }),
   );
-  assert.equal((await call("/media/sample-resume")).status, 404);
+  assert.equal((await call("/media/" + previous.id)).status, 404);
   assert.equal((await call("/media/" + doc.id + "?download")).status, 200);
   assert.equal(
     (await studio()).metrics.find((m) => m.event === "résumé downloads").count,
@@ -260,7 +267,7 @@ test("validates upload limits, SVG vocabulary and field types", async () => {
       await post("entry", {
         section_id: "projects",
         action: "publish",
-        data: { title: "A", cover: "sample-resume" },
+        data: { title: "A", cover: "school-certificates" },
       })
     ).status,
     400,
@@ -321,7 +328,7 @@ test("backup restores sections, versions, media references, messages and analyti
   assert.equal((await call("/projects/spectra")).status, 404);
   await asJson(post("restore", backup));
   assert.equal((await call("/projects/spectra")).status, 200);
-  assert.equal((await call("/media/sample-certificate")).status, 200);
+  assert.equal((await call("/media/school-certificates")).status, 200);
   const bad = structuredClone(backup);
   bad.entries[0].draft.title = "";
   assert.equal((await post("restore", bad)).status, 400);

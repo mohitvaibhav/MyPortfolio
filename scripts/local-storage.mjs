@@ -69,5 +69,6 @@ export function openLocal(dir) {
       return { body: r ? b.subarray(r.offset, r.offset + r.length) : b };
     },
   };
-  return { DB, BUCKET, conn };
+  const readCertificate = (file) => fs.readFileSync(new URL("../certificates/" + file, import.meta.url));
+  return { DB, BUCKET, conn, readCertificate };
 }

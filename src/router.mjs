@@ -48,7 +48,7 @@ function shell({
 }) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090d"><meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:image" content="${esc(new URL(art, url).href)}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${esc(new URL(new URL(url).pathname, url).href)}">${admin ? '<meta name="robots" content="noindex,nofollow">' : ""}<title>${esc(title)}</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css">${admin ? '<link rel="stylesheet" href="/studio.css">' : ""}</head><body><a class="skip button" href="#main">Skip to content</a>${html}<dialog class="dialog" id="dialog" aria-labelledby="dialog-title"></dialog>${data ? `<script type="application/json" id="portfolio-data">${JSON.stringify(data).replaceAll("<", "\\u003c")}</script>` : ""}${script ? `<script type="module" src="${script}"></script>` : ""}</body></html>`;
 }
-export function handler(asset) {
+export function handler(asset, readCertificate) {
   return async function fetchPortfolio(request, env, ctx = {}) {
     try {
       const url = new URL(request.url),
@@ -62,7 +62,7 @@ export function handler(asset) {
         fail(405, "Method unavailable.");
       if (method === "POST" && request.headers.get("origin") !== url.origin)
         fail(403, "Use a form on this site.");
-      await seed(env);
+      await seed(env, readCertificate ?? env.readCertificate);
       const db = env.DB;
       const json = (v) => reply(v);
       const admin =
