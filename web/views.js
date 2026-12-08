@@ -33,7 +33,7 @@ export function allProjects(s) {
   const categories = [
     ...new Set(s.items.map((i) => i.category).filter(Boolean)),
   ];
-  return `<section class="page section"><a href="/#work" class="back">Overview / Projects</a><div class="eyebrow"><span class="dash"></span>WORK ARCHIVE</div><h1>Projects<em>.</em></h1><p class="intro">Explore the collection by discipline.</p><div class="filters" aria-label="Project category"><button class="on" data-filter="">All projects</button>${categories.map((c) => `<button data-filter="${esc(c)}">${esc(c)}</button>`).join("")}</div><div class="project-grid" id="project-results">${s.items.map(projectCard).join("")}</div></section>`;
+  return `<section class="page section"><a href="/#work" class="back">Overview / Projects</a><div class="eyebrow"><span class="dash"></span>MY WORK</div><h1>Projects<em>.</em></h1><p class="intro">These are projects I’ve worked on in school and at college.</p><div class="filters" aria-label="Project category"><button class="on" data-filter="">All projects</button>${categories.map((c) => `<button data-filter="${esc(c)}">${esc(c)}</button>`).join("")}</div><div class="project-grid" id="project-results">${s.items.map(projectCard).join("")}</div></section>`;
 }
 export function projectPage(i, options = {}) {
   return `<article class="page case"><a class="back" href="/projects">Projects / Case study</a><div class="eyebrow"><span class="dash"></span>${esc(i.category || "PROJECT")}</div><h1>${esc(i.title)}<em>.</em></h1><p class="case-intro">${esc(i.summary)}</p><div class="tags">${tags(i.stack)}</div>${i.cover || i.thumb ? `<img class="case-cover" src="${mediaUrl(i.cover || i.thumb)}" alt="${esc(i.title)} project artwork">` : ""}<div class="case-layout"><aside>${[
@@ -59,7 +59,7 @@ export function projectPage(i, options = {}) {
     )}${i.features?.length ? `<section><h2>Features</h2><ul>${i.features.map((f) => "<li>" + esc(f) + "</li>").join("")}</ul></section>` : ""}${i.gallery?.map((a) => `<img class="gallery-image" loading="lazy" src="${mediaUrl(a)}" alt="${esc(i.title)} screenshot">`).join("") || ""}${i.video ? `<video controls preload="metadata" src="${mediaUrl(i.video)}"></video>` : ""}${i.videoUrl ? `<a class="button" href="${esc(i.videoUrl)}" target="_blank" rel="noreferrer">Watch demonstration</a>` : ""}${i.document ? `<button class="button" data-doc="${mediaUrl(i.document)}" data-title="Project documentation">${icon("file")}Read documentation</button>` : ""}</div></div></article>`;
 }
 export function sectionPage(s, data) {
-  return `<section class="page section"><a class="back" href="/#about">Portfolio / ${esc(s.title)}</a><div class="eyebrow"><span class="dash"></span>PORTFOLIO INDEX</div><h1>${esc(s.title)}<em>.</em></h1>${sectionDetail(s, data)}</section>`;
+  return `<section class="page section"><a class="back" href="/#about">Portfolio / ${esc(s.title)}</a><div class="eyebrow"><span class="dash"></span>MY BACKGROUND</div><h1>${esc(s.title)}<em>.</em></h1>${sectionDetail(s, data)}</section>`;
 }
 export function publicView(data, path, mode, options = {}) {
   let body,

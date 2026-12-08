@@ -88,7 +88,7 @@ export const initialEntries = [
     "content": {
       "title": "Mohit Vaibhav Ram Prattipati",
       "role": "Computer science and engineering student at IIIT Sri City",
-      "summary": "I study computer science and engineering at IIIT Sri City and head corporate finance and valuation for VALIARA, our campus finance club. My projects range from a circular runway model to a business plan for learning in virtual reality.",
+      "summary": "I’m Mohit. I study computer science at IIIT Sri City, where I also head corporate finance and valuation for our finance club, VALIARA. A few of my projects started with questions from school, like whether a plane could land on a circular runway.",
       "institution": "Indian Institute of Information Technology, Sri City",
       "location": "Sri City, India",
       "interests": [
@@ -111,7 +111,7 @@ export const initialEntries = [
     "content": {
       "title": "VRXED",
       "category": "Entrepreneurship",
-      "summary": "Led a team developing a business plan and market survey for a virtual-reality learning product.",
+      "summary": "What would students want from a VR learning product? I led our VRXED team as we surveyed potential users and put together a business plan.",
       "date": "2024",
       "thumb": "/art/prism.webp",
       "cover": "/art/prism.webp",
@@ -124,7 +124,7 @@ export const initialEntries = [
     "content": {
       "title": "Trigonometry and waves",
       "category": "Mathematical modelling",
-      "summary": "Designed a physical model to demonstrate a real-world application of trigonometry and waves.",
+      "summary": "I built a physical model to show how trigonometry describes the shape of a wave.",
       "date": "2024",
       "thumb": "/art/signal.webp",
       "cover": "/art/signal.webp",
@@ -137,7 +137,7 @@ export const initialEntries = [
     "content": {
       "title": "Circular runway model",
       "category": "Aeronautics",
-      "summary": "Built an airport model to explore runway geometry, landing direction in strong winds and air traffic control.",
+      "summary": "I built a model airport with a circular runway to explore how a pilot might choose a landing direction in strong winds. I also looked at what that choice would mean for air traffic control.",
       "date": "2021",
       "thumb": "/art/atlas.webp",
       "cover": "/art/atlas.webp",
@@ -150,7 +150,7 @@ export const initialEntries = [
     "content": {
       "title": "College experience business plan",
       "category": "Entrepreneurship",
-      "summary": "Developed a business proposal for giving high-school students hands-on experience with college-level courses.",
+      "summary": "My business plan proposed a way for high-school students to try college courses before enrolling.",
       "date": "2024",
       "featured": false
     }
@@ -161,8 +161,8 @@ export const initialEntries = [
     "content": {
       "title": "Cognosphere Solutions",
       "category": "Artificial intelligence",
-      "summary": "Led the Idealthon team that developed an AI proposal in 2023.",
-      "contributions": "Led the team and helped develop its proposal.",
+      "summary": "Cognosphere Solutions was our team’s AI proposal for the 2023 Idealthon.",
+      "contributions": "I led the team and helped write our proposal.",
       "date": "2023",
       "url": "https://anaghajayaram20079.wixsite.com/cognosphere",
       "featured": false
@@ -174,7 +174,7 @@ export const initialEntries = [
     "content": {
       "title": "Sewage treatment unit",
       "category": "Engineering design",
-      "summary": "Designed a wastewater treatment unit with the goal of improving treatment efficiency.",
+      "summary": "I designed a sewage treatment unit to explore how wastewater could be treated more efficiently.",
       "date": "2022",
       "featured": false
     }
@@ -185,7 +185,7 @@ export const initialEntries = [
     "content": {
       "title": "Interactive e-commerce website",
       "category": "Web design",
-      "summary": "Designed an e-commerce website with a focus on improving the shopping interface.",
+      "summary": "For this web design project, I worked on the part of an online shop that customers use.",
       "date": "2022",
       "featured": false
     }
@@ -195,8 +195,8 @@ export const initialEntries = [
     "section": "about",
     "content": {
       "title": "Learning through models and experiments",
-      "summary": "At JSS Private School in Dubai, I built a circular runway model to explore how aircraft might land in strong winds. I later used a physical model to show how trigonometry describes waves. I now study computer science and engineering at IIIT Sri City.",
-      "body": "For VRXED, I led a team that surveyed potential users of a virtual-reality learning product. Away from coursework, I draw and paint, play the harmonium and cricket, and hike in the hills when I visit different parts of India.",
+      "summary": "I like building car and aircraft models. At JSS Private School in Dubai, I took that interest into a school project and built a model airport with a circular runway.",
+      "body": "Outside class, I play cricket and the harmonium, draw and paint, and go hiking when I visit the hills in India. I also collect limited-edition diecast vehicles.",
       "interests": [
         "Drawing and painting",
         "Harmonium and singing",
@@ -206,7 +206,7 @@ export const initialEntries = [
         "Collecting limited-edition diecast vehicles",
         "Building car and aircraft models"
       ],
-      "aspirations": "I want to build a software business and explore how AI and data science can solve practical problems."
+      "aspirations": "I’d like to start a software business of my own. AI and data science are two areas I want to explore."
     }
   },
   {
@@ -255,7 +255,7 @@ export const initialEntries = [
         "Representing a delegation",
         "Event management"
       ],
-      "summary": "Helped coordinate 4 Years, 1 Life at IIIT Sri City and represented Norway at a model climate conference."
+      "summary": "I helped coordinate 4 Years, 1 Life at IIIT Sri City and represented Norway at a model climate conference."
     }
   },
   {
@@ -267,7 +267,7 @@ export const initialEntries = [
       "category": "Internship",
       "start": "2024-07",
       "end": "2024-07",
-      "summary": "Completed a four-week internship in data analytics and database development."
+      "summary": "I spent four weeks at IIT Hyderabad working on data analytics and database development."
     }
   },
   {
@@ -290,7 +290,7 @@ export const initialEntries = [
       "category": "Student organization",
       "start": "2025-11",
       "end": "2026-08",
-      "summary": "Served as a senior analyst before joining the club’s executive committee."
+      "summary": "I served as a senior analyst before joining the club’s executive committee."
     }
   },
   {
@@ -302,7 +302,7 @@ export const initialEntries = [
       "category": "Campus event team",
       "start": "2025-11",
       "end": "2026-02",
-      "summary": "Served on the design team for TEDxIIIT Sri City."
+      "summary": "I served on the design team for TEDxIIIT Sri City."
     }
   },
   {
@@ -357,7 +357,7 @@ export const initialEntries = [
     "content": {
       "title": "Digital skills for farmers",
       "date": "2021",
-      "summary": "Began teaching computer and mobile applications to farmers during visits to my hometown in India."
+      "summary": "I began teaching computer and mobile applications to farmers during visits to my hometown in India."
     }
   },
   {
@@ -368,7 +368,7 @@ export const initialEntries = [
       "role": "Team lead",
       "start": "2024",
       "end": "2024",
-      "summary": "Led the business-plan team for a virtual-reality learning product."
+      "summary": "I led the business-plan team for a virtual-reality learning product."
     }
   },
   {
@@ -379,7 +379,7 @@ export const initialEntries = [
       "role": "Team lead",
       "start": "2023",
       "end": "2023",
-      "summary": "Led the team developing an AI project proposal."
+      "summary": "I led the team developing an AI project proposal."
     }
   },
   {
@@ -390,7 +390,7 @@ export const initialEntries = [
       "role": "Vice president",
       "start": "2023-04",
       "end": "2024-03",
-      "summary": "Served on the Health and Safety Committee at JSS Private School."
+      "summary": "I served on the Health and Safety Committee at JSS Private School."
     }
   },
   {
@@ -401,7 +401,7 @@ export const initialEntries = [
       "role": "Guest interviewer",
       "start": "2023",
       "end": "2023",
-      "summary": "Interviewed the CEO of a UAE-based diamond trading company."
+      "summary": "I interviewed the CEO of a UAE-based diamond trading company."
     }
   },
   {
@@ -412,7 +412,7 @@ export const initialEntries = [
       "role": "Speaker representing Norway",
       "start": "2023",
       "end": "2023",
-      "summary": "Represented Norway at the model climate conference."
+      "summary": "I represented Norway at the model climate conference."
     }
   },
   {
@@ -423,7 +423,7 @@ export const initialEntries = [
       "role": "Ambassador",
       "start": "2021-04",
       "end": "2022-03",
-      "summary": "Represented the Model United Nations committee at JSS Private School in Dubai."
+      "summary": "I represented the Model United Nations committee at JSS Private School in Dubai."
     }
   },
   {
@@ -432,7 +432,7 @@ export const initialEntries = [
     "content": {
       "title": "Specialist Mathematics Award",
       "date": "2023",
-      "summary": "Recognized with the Specialist Mathematics Award."
+      "summary": "I received the Specialist Mathematics Award."
     }
   },
   {
@@ -441,7 +441,7 @@ export const initialEntries = [
     "content": {
       "title": "International Mathematics Olympiad",
       "date": "2023",
-      "summary": "Earned a certificate of distinction and a zonal gold medal. Across participation years from 2013 to 2019, 2023 and 2024, recorded three gold and five silver medals."
+      "summary": "I earned a certificate of distinction and a zonal gold medal. Across the competitions I entered in 2013–2019, 2023 and 2024, I won three gold and five silver medals."
     }
   },
   {
@@ -449,7 +449,7 @@ export const initialEntries = [
     "section": "achievements",
     "content": {
       "title": "National Cyber Olympiad",
-      "summary": "Earned a silver medal."
+      "summary": "I earned a silver medal."
     }
   },
   {
@@ -457,7 +457,7 @@ export const initialEntries = [
     "section": "achievements",
     "content": {
       "title": "International English Olympiad",
-      "summary": "Earned two silver medals and three bronze medals across 2014, 2015, 2017, 2019 and 2021."
+      "summary": "I earned two silver medals and three bronze medals across 2014, 2015, 2017, 2019 and 2021."
     }
   },
   {
@@ -466,7 +466,7 @@ export const initialEntries = [
     "content": {
       "title": "Class-high score in Computer Science",
       "date": "2023",
-      "summary": "Scored 99% in Grade 10."
+      "summary": "I scored 99% in Grade 10."
     }
   },
   {
@@ -475,7 +475,7 @@ export const initialEntries = [
     "content": {
       "title": "Class-high score in Mathematics",
       "date": "2022",
-      "summary": "Scored 98% in Grade 9."
+      "summary": "I scored 98% in Grade 9."
     }
   },
   {
@@ -484,7 +484,7 @@ export const initialEntries = [
     "content": {
       "title": "Specialist Science Award",
       "date": "2020",
-      "summary": "Recognized with the Specialist Science Award."
+      "summary": "I received the Specialist Science Award."
     }
   },
   {
@@ -492,7 +492,7 @@ export const initialEntries = [
     "section": "achievements",
     "content": {
       "title": "National Science Olympiad",
-      "summary": "Earned one gold, four silver and three bronze medals across participation years from 2013 to 2019 and 2022."
+      "summary": "I earned one gold, four silver and three bronze medals across participation years from 2013 to 2019 and 2022."
     }
   },
   {
@@ -501,7 +501,7 @@ export const initialEntries = [
     "content": {
       "title": "ASSET examination",
       "date": "2018",
-      "summary": "Qualified for the second level."
+      "summary": "I qualified for the second level."
     }
   },
   {
@@ -510,7 +510,7 @@ export const initialEntries = [
     "content": {
       "title": "KENKEN examination",
       "date": "2017",
-      "summary": "Qualified for the national round."
+      "summary": "I qualified for the national round."
     }
   },
   {
@@ -519,7 +519,7 @@ export const initialEntries = [
     "content": {
       "title": "SAT score of 1470",
       "date": "2025-05",
-      "summary": "Scored 1470 on the SAT in May 2025."
+      "summary": "I scored 1470 on the SAT in May 2025."
     }
   },
   {
@@ -629,7 +629,7 @@ export const initialEntries = [
       "title": "IBT High Distinction in Mathematics and Science",
       "organization": "Australian Council for Educational Research",
       "date": "2016-11",
-      "summary": "Earned High Distinction in both Mathematics and Science in the Grade 4 International Benchmark Tests, Middle East.",
+      "summary": "I earned High Distinction in both Mathematics and Science in the Grade 4 International Benchmark Tests, Middle East.",
       "document": "school-certificates"
     }
   },
@@ -639,7 +639,7 @@ export const initialEntries = [
     "content": {
       "title": "JOSH BAZAR Season 2",
       "date": "2023",
-      "summary": "Certificate of participation."
+      "summary": "I took part in the second season."
     }
   },
   {
@@ -649,7 +649,7 @@ export const initialEntries = [
       "title": "AWS Solutions Architecture Job Simulation",
       "organization": "Forage · Amazon Web Services",
       "date": "2023-08-24",
-      "summary": "Designed a simple, scalable hosting architecture in an AWS job simulation on Forage.",
+      "summary": "I designed a simple, scalable hosting architecture in an AWS job simulation on Forage.",
       "document": "aws-solutions-architecture"
     }
   },
@@ -660,7 +660,7 @@ export const initialEntries = [
       "title": "JPMorgan Chase Software Engineering Virtual Experience",
       "organization": "Forage · JPMorgan Chase & Co.",
       "date": "2023-08-22",
-      "summary": "Connected to a stock-price data feed, worked with JPMorgan Chase tools, and displayed market data for traders in a virtual program on Forage.",
+      "summary": "I connected to a stock-price data feed, worked with JPMorgan Chase tools, and displayed market data for traders in a virtual program on Forage.",
       "document": "jpmorgan-software-engineering"
     }
   },
@@ -671,7 +671,7 @@ export const initialEntries = [
       "title": "Light-dependent resistors",
       "category": "Review paper",
       "date": "2024",
-      "summary": "Reviewed how light-dependent resistors work and where they are used."
+      "summary": "I looked into how a resistor responds to light and where that behaviour is useful."
     }
   },
   {
@@ -681,7 +681,7 @@ export const initialEntries = [
       "title": "Are Aliens Real?",
       "category": "Review paper",
       "date": "2024",
-      "summary": "Researched the question of extraterrestrial life and wrote a review of the topic."
+      "summary": "I wrote a review about the search for life beyond Earth."
     }
   },
   {
@@ -691,7 +691,7 @@ export const initialEntries = [
       "title": "IKEA’s marketing strategy",
       "category": "Research paper",
       "date": "2023",
-      "summary": "Investigated the marketing strategies IKEA uses to attract customers."
+      "summary": "I studied how IKEA gets people interested in its products."
     }
   },
   {
@@ -699,7 +699,7 @@ export const initialEntries = [
     "section": "contact",
     "content": {
       "title": "Get in touch",
-      "summary": "I welcome conversations about computer science, aeronautics, space and student research."
+      "summary": "If you’d like to talk about a project, student research, or anything to do with aircraft and space, send me an email."
     }
   },
   {
@@ -707,7 +707,7 @@ export const initialEntries = [
     "section": "volunteering",
     "content": {
       "title": "Namami Gange",
-      "summary": "Volunteered in a River Ganga clean-up."
+      "summary": "I volunteered in a River Ganga clean-up."
     }
   },
   {
@@ -716,7 +716,7 @@ export const initialEntries = [
     "content": {
       "title": "Digital skills for farmers",
       "date": "2021",
-      "summary": "Began teaching farmers how to use computer and mobile applications during visits to my hometown in India."
+      "summary": "I began teaching farmers how to use computer and mobile applications during visits to my hometown in India."
     }
   },
   {
@@ -726,7 +726,7 @@ export const initialEntries = [
       "title": "Give a Ghaf",
       "category": "Environmental service",
       "date": "2014-04",
-      "summary": "Donated a Ghaf tree to Goumbook’s Give a Ghaf tree planting program.",
+      "summary": "I donated a Ghaf tree to Goumbook’s Give a Ghaf tree planting program.",
       "document": "give-a-ghaf"
     }
   },
@@ -735,7 +735,7 @@ export const initialEntries = [
     "section": "activities",
     "content": {
       "title": "Cricket",
-      "summary": "Won the JSS Private School Cricket Cup in 2022 and placed third in the school cricket tournament in 2024."
+      "summary": "I won the JSS Private School Cricket Cup in 2022 and placed third in the school cricket tournament in 2024."
     }
   },
   {
@@ -743,7 +743,7 @@ export const initialEntries = [
     "section": "activities",
     "content": {
       "title": "Badminton",
-      "summary": "Played badminton and participated in school competitions."
+      "summary": "I played badminton and participated in school competitions."
     }
   },
   {
@@ -751,7 +751,6 @@ export const initialEntries = [
     "section": "activities",
     "content": {
       "title": "Karate",
-      "summary": "Earned blue belt in 2016, purple belt in 2020 and brown belt in 2021.",
       "body": "Karate Budokan International awarded my yellow and green belts in 2015, blue belt in 2016, purple belt in 2020 and brown belt in 2021.",
       "document": "karate-grading"
     }
@@ -761,7 +760,7 @@ export const initialEntries = [
     "section": "activities",
     "content": {
       "title": "Relay racing",
-      "summary": "Won the inter-house relay in 2019 and 2021. Finished runner-up in 2018 and 2023.",
+      "summary": "I won the inter-house relay in 2019 and 2021. I was runner-up in 2018 and 2023.",
       "body": "At the 2017 JSS athletics meet I placed second in the overhead-pass relay. I also participated in the school’s 2013 sports day.",
       "document": "school-athletics"
     }
@@ -771,7 +770,7 @@ export const initialEntries = [
     "section": "activities",
     "content": {
       "title": "Harmonium and singing",
-      "summary": "Started playing the harmonium and singing in 2020."
+      "summary": "I started playing the harmonium and singing in 2020."
     }
   },
   {
