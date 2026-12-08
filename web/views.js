@@ -20,14 +20,14 @@ import {
   itemDetail,
   links,
 } from "./ui.js";
-export function recruiter(data) {
+export function recruiter(data, options = {}) {
   const p = who(data),
     cv = getSection(data, "resume")?.items[0],
     sections = data.filter(
       (s) =>
         !["profile", "contact", "timeline"].includes(s.kind) && s.items.length,
     );
-  return `<section class="recruit-head" id="overview"><div class="eyebrow"><span class="dash"></span>RECRUITER VIEW</div><div class="heading-row"><div><h1>${esc(p.title)}<em>.</em></h1><p class="role">${esc(p.role)}</p></div>${p.photo ? `<img src="${mediaUrl(p.photo)}" class="recruit-photo" alt="${esc(p.title)}">` : ""}</div><p class="intro">${esc(p.summary)}</p><p class="metadata">${esc([p.institution, p.location, p.availability].filter(Boolean).join(" · "))}</p><div class="hero-actions">${cv?.document ? `<a href="${mediaUrl(cv.document)}?download" class="button primary">${icon("download", 16)}Download résumé</a>` : ""}${getSection(data, "contact") ? '<a href="#contact" class="button">Contact</a>' : ""}${links(p)}</div></section><div class="recruit-layout"><aside><strong>On this page</strong>${sections.map((s) => `<a href="#${s.kind === "projects" ? "work" : s.id}">${esc(s.title)}</a>`).join("")}</aside><div>${sections.map((s) => `<section class="recruit-section" id="${s.kind === "projects" ? "work" : s.id}"><h2>${esc(s.title)}</h2>${s.kind === "projects" ? s.items.map((i) => `<article class="detail-item"><h3><a href="${caseUrl(i.id)}">${esc(i.title)}</a></h3><p>${esc(i.summary)}</p><div class="tags">${tags(i.stack)}</div></article>`).join("") : s.items.map(itemDetail).join("")}</section>`).join("")}</div></div>${contact(data)}`;
+  return `<section class="recruit-head" id="overview"><div class="eyebrow"><span class="dash"></span>RECRUITER VIEW</div><div class="heading-row"><div><h1>${esc(p.title)}<em>.</em></h1><p class="role">${esc(p.role)}</p></div>${p.photo ? `<img src="${mediaUrl(p.photo)}" class="recruit-photo" alt="${esc(p.title)}">` : ""}</div><p class="intro">${esc(p.summary)}</p><p class="metadata">${esc([p.institution, p.location, p.availability].filter(Boolean).join(" · "))}</p><div class="hero-actions">${cv?.document ? `<a href="${mediaUrl(cv.document)}?download" class="button primary">${icon("download", 16)}Download résumé</a>` : ""}${getSection(data, "contact") ? '<a href="#contact" class="button">Contact</a>' : ""}${links(p)}</div></section><div class="recruit-layout"><aside><strong>On this page</strong>${sections.map((s) => `<a href="#${s.kind === "projects" ? "work" : s.id}">${esc(s.title)}</a>`).join("")}</aside><div>${sections.map((s) => `<section class="recruit-section" id="${s.kind === "projects" ? "work" : s.id}"><h2>${esc(s.title)}</h2>${s.kind === "projects" ? s.items.map((i) => `<article class="detail-item"><h3><a href="${caseUrl(i.id)}">${esc(i.title)}</a></h3><p>${esc(i.summary)}</p><div class="tags">${tags(i.stack)}</div></article>`).join("") : s.items.map((item) => itemDetail(item, s.kind)).join("")}</section>`).join("")}</div></div>${contact(data, options)}`;
 }
 export function allProjects(s) {
   const categories = [
@@ -35,7 +35,7 @@ export function allProjects(s) {
   ];
   return `<section class="page section"><a href="/#work" class="back">Overview / Projects</a><div class="eyebrow"><span class="dash"></span>WORK ARCHIVE</div><h1>Projects<em>.</em></h1><p class="intro">Explore the collection by discipline.</p><div class="filters" aria-label="Project category"><button class="on" data-filter="">All projects</button>${categories.map((c) => `<button data-filter="${esc(c)}">${esc(c)}</button>`).join("")}</div><div class="project-grid" id="project-results">${s.items.map(projectCard).join("")}</div></section>`;
 }
-export function projectPage(i) {
+export function projectPage(i, options = {}) {
   return `<article class="page case"><a class="back" href="/projects">Projects / Case study</a><div class="eyebrow"><span class="dash"></span>${esc(i.category || "PROJECT")}</div><h1>${esc(i.title)}<em>.</em></h1><p class="case-intro">${esc(i.summary)}</p><div class="tags">${tags(i.stack)}</div>${i.cover || i.thumb ? `<img class="case-cover" src="${mediaUrl(i.cover || i.thumb)}" alt="${esc(i.title)} project artwork">` : ""}<div class="case-layout"><aside>${[
     ["Status", i.status],
     ["Completed", shortDate(i.date)],
@@ -45,7 +45,7 @@ export function projectPage(i) {
     .map(([l, v]) => `<p><small>${l}</small>${esc(v)}</p>`)
     .join(
       "",
-    )}${i.github ? `<a class="text-link" href="${esc(i.github)}" rel="noreferrer" target="_blank">${icon("github")}Repository</a><button class="mini" data-github="${esc(i.id)}">Repository activity</button><div class="github-info" role="status"></div>` : ""}${i.url ? `<a class="text-link" href="${esc(i.url)}" rel="noreferrer" target="_blank">${icon("globe")}Live project</a>` : ""}<button class="text-link" data-share>${icon("link", 15)}Copy page link</button></aside><div>${[
+    )}${i.github ? `<a class="text-link" href="${esc(i.github)}" rel="noreferrer" target="_blank">${icon("github")}Repository</a>${options.staticSite ? "" : `<button class="mini" data-github="${esc(i.id)}">Repository activity</button><div class="github-info" role="status"></div>`}` : ""}${i.url ? `<a class="text-link" href="${esc(i.url)}" rel="noreferrer" target="_blank">${icon("globe")}Live project</a>` : ""}<button class="text-link" data-share>${icon("link", 15)}Copy page link</button></aside><div>${[
     ["Overview", i.body],
     ["The problem", i.problem],
     ["Approach", i.solution],
@@ -61,7 +61,7 @@ export function projectPage(i) {
 export function sectionPage(s, data) {
   return `<section class="page section"><a class="back" href="/#about">Portfolio / ${esc(s.title)}</a><div class="eyebrow"><span class="dash"></span>PORTFOLIO INDEX</div><h1>${esc(s.title)}<em>.</em></h1>${sectionDetail(s, data)}</section>`;
 }
-export function publicView(data, path, mode) {
+export function publicView(data, path, mode, options = {}) {
   let body,
     title,
     status = 200;
@@ -70,11 +70,11 @@ export function publicView(data, path, mode) {
     title = mode === "recruiter" ? "Recruiter view" : "Portfolio";
     const index = modules(data),
       proj = pr ? featured(pr) : "",
-      co = contact(data);
+      co = contact(data, options);
     let placed = false;
     body =
       mode === "recruiter"
-        ? recruiter(data)
+        ? recruiter(data, options)
         : hero(data) +
           data
             .filter((s) => s.kind !== "profile")
@@ -97,7 +97,7 @@ export function publicView(data, path, mode) {
   ) {
     const i = pr.items.find((i) => caseUrl(i.id) === path);
     title = i.title;
-    body = projectPage(i);
+    body = projectPage(i, options);
   } else if (
     path.startsWith("/sections/") &&
     data.find((s) => "/sections/" + s.id === path)
@@ -119,7 +119,7 @@ export function publicView(data, path, mode) {
       '<main id="main">' +
       body +
       "</main>" +
-      footer(data) +
+      footer(data, options) +
       dock(data),
   };
 }

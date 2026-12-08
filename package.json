@@ -10,6 +10,7 @@
     "start": "node --env-file-if-exists=.env scripts/local.mjs",
     "dev": "node --env-file-if-exists=.env scripts/local.mjs",
     "build": "node scripts/build.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
     "test": "node --test test/*.test.mjs",
     "owner:setup": "node --env-file-if-exists=.env scripts/owner.mjs",
     "pretest": "node scripts/build.mjs"

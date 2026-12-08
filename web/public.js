@@ -1,4 +1,6 @@
 import { esc, icon, who, getSection, caseUrl, projectCard } from "./ui.js";
+import { pagesPath, pagesLinks } from "./pages-paths.js";
+const pages = JSON.parse(document.getElementById("pages-config")?.textContent || "null");
 const data = JSON.parse(document.querySelector("#portfolio-data").textContent),
   preview = new URL(location.href).searchParams.has("preview");
 const root = document.documentElement,
@@ -84,7 +86,7 @@ function search() {
       matches
         .map(
           (m, i) =>
-            `<li><a class="${i === 0 ? "chosen" : ""}" href="${esc(m.href)}"><span>${esc(m.title)}</span><small>${esc(m.desc)}</small></a></li>`,
+            `<li><a class="${i === 0 ? "chosen" : ""}" href="${esc(pagesPath(m.href, pages))}"><span>${esc(m.title)}</span><small>${esc(m.desc)}</small></a></li>`,
         )
         .join("") || '<li class="empty">No matches. Try another search.</li>';
   }
@@ -164,7 +166,7 @@ document.addEventListener("click", async (e) => {
   else if (b.matches("[data-doc]"))
     openDialog(
       b.dataset.title || "Document preview",
-      `<iframe title="${esc(b.dataset.title || "Document preview")}" src="${esc(b.dataset.doc)}"></iframe><a class="text-link" href="${esc(b.dataset.doc)}?download">${icon("download", 16)}Download PDF</a>`,
+      `<iframe title="${esc(b.dataset.title || "Document preview")}" src="${esc(b.dataset.doc)}"></iframe><a class="text-link" href="${esc(b.dataset.doc)}${pages ? "" : "?download"}" download>${icon("download", 16)}Download PDF</a>`,
     );
   else if (b.matches("[data-share]")) {
     try {
@@ -182,13 +184,11 @@ document.addEventListener("click", async (e) => {
     document
       .querySelectorAll("[data-filter]")
       .forEach((n) => n.classList.toggle("on", n === b));
-    document.querySelector("#project-results").innerHTML = getSection(
-      data,
-      "projects",
-    )
+    const cards = getSection(data, "projects")
       .items.filter((i) => !b.dataset.filter || i.category === b.dataset.filter)
       .map(projectCard)
       .join("");
+    document.querySelector("#project-results").innerHTML = pagesLinks(cards, pages);
   }
   if (b.tagName === "A") {
     const u = new URL(b.href, location.href);
@@ -197,9 +197,9 @@ document.addEventListener("click", async (e) => {
       !u.pathname.startsWith("/media/") &&
       !u.pathname.startsWith("/admin")
     ) {
-      if (preview) u.searchParams.set("preview", "1");
+      if (!pages && preview) u.searchParams.set("preview", "1");
       if (
-        !u.searchParams.has("mode") &&
+        !pages && !u.searchParams.has("mode") &&
         new URL(location.href).searchParams.get("mode") === "recruiter"
       )
         u.searchParams.set("mode", "recruiter");
@@ -248,7 +248,7 @@ const mark = (l) =>
     else a.removeAttribute("aria-current");
   });
 mark(
-  location.pathname.startsWith("/projects")
+  location.pathname.startsWith((pages?.base || "/") + "projects")
     ? "Projects"
     : location.pathname.includes("/skills")
       ? "Skills"
@@ -279,7 +279,8 @@ document.addEventListener("click", async (e) => {
   if (b.hasAttribute("data-qr")) {
     const { default: qr } = await import("./qr.js");
     const q = qr(0, "M");
-    q.addData(location.origin + "/");
+    const shareUrl = location.origin + (pages?.base || "/");
+    q.addData(shareUrl);
     q.make();
     const img = q.createDataURL(6, 24);
     openDialog(
@@ -287,7 +288,7 @@ document.addEventListener("click", async (e) => {
       '<img class="qr-code" alt="QR code for the portfolio" src="' +
         img +
         '"><p>' +
-        esc(location.origin) +
+        esc(shareUrl) +
         '</p><a class="button small" download="portfolio-qr.gif" href="' +
         img +
         '">Download QR code</a>',

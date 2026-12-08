@@ -1,10 +1,20 @@
-# Forma portfolio
+# Mohit Vaibhav Ram Prattipati’s portfolio
+
+[Open my portfolio](https://mohitvaibhav.github.io/MyPortfolio/) · [Recruiter view](https://mohitvaibhav.github.io/MyPortfolio/recruiter/) · [Certifications](https://mohitvaibhav.github.io/MyPortfolio/sections/certifications/)
+
+The certifications section includes ten Google Cloud badges issued in October 2026. Each badge links to its individual Credly record.
+
+## GitHub Pages
+
+Push changes to `main` to rebuild and publish the site. The [Pages workflow](.github/workflows/pages.yml) tests the application and deploys the public portfolio from `dist/pages/`. To build it locally, run `npm run build:pages`. The repository’s Pages source is **GitHub Actions**.
+
+Edit [the portfolio content](src/initial-content.mjs) to update GitHub Pages. The Explore and Recruiter views, project pages, and certificate downloads all have direct links. Visitors can contact me by email. The private studio manages its own drafts, uploads, and inbox separately.
 
 Forma serves a professional portfolio in an interactive Explore view and a compact Recruiter view. The hosted application uses a Cloudflare Worker, a D1 relational database, a private R2 bucket and the Sites sign-in gateway. The downloadable application includes a loopback development server backed by SQLite and a private media directory. The frontend uses server-rendered HTML, CSS and native JavaScript modules. A custom WebGL renderer draws the interactive sculpture on demand.
 
 New installations start with Mohit Vaibhav Ram Prattipati’s portfolio. The six PDFs in `certificates/` are linked to their corresponding education, sports, volunteering and Forage records. Upload a résumé through the owner studio when one is ready.
 
-## Open the hosted studio
+## Open the private hosted studio
 
 1. Open `/admin` on the deployed portfolio and sign in with the ChatGPT account that owns the Site.
 2. Under **Content → Portfolio profile**, edit your name, photo, headline, availability, location, institution, interests, email, links and accent colour.
@@ -36,7 +46,7 @@ Tests use temporary, isolated databases. The HTTP session test opens a loopback 
 
 ## Deployment
 
-The delivered deployment target is **OpenAI Sites**. Sites provisions and binds D1 as `DB` and private R2 storage as `BUCKET`. Its ingress verifies ChatGPT sign-in and supplies the authenticated identity to the Worker. The managed runtime supplies infrastructure and authentication in one deployment. The application needs no Vercel or Supabase account.
+The private studio runs on **OpenAI Sites**. Sites provisions and binds D1 as `DB` and private R2 storage as `BUCKET`. Its ingress verifies ChatGPT sign-in and supplies the authenticated identity to the Worker.
 
 For subsequent deployments of this Site, retain its project identity in `.openai/hosting.json`. Update source, run the tests, build, synchronize this exact source revision with the Site repository, package the Worker and migration directory using the Sites source workflow, then deploy the saved version. The Sites plugin performs this sequence when you ask Codex to deploy changes. Existing D1 and R2 bindings preserve content on redeploy. A fresh Site needs a new Site identity, bindings and its own owner allowlist. Its database is separate.
 

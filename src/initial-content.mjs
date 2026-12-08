@@ -523,6 +523,106 @@ export const initialEntries = [
     }
   },
   {
+    "id": "ae19c3b6-5584-4f7a-af72-7c4bf390935b",
+    "section": "certifications",
+    "content": {
+      "title": "Using the Google Cloud Speech API",
+      "organization": "Google",
+      "date": "2026-10",
+      "url": "https://www.credly.com/badges/ae19c3b6-5584-4f7a-af72-7c4bf390935b/linked_in_profile"
+    }
+  },
+  {
+    "id": "481187cd-1af3-4326-885c-fde004506e81",
+    "section": "certifications",
+    "content": {
+      "title": "The Basics of Google Cloud Compute Skill Badge",
+      "organization": "Google",
+      "date": "2026-10",
+      "url": "https://www.credly.com/badges/481187cd-1af3-4326-885c-fde004506e81/linked_in_profile"
+    }
+  },
+  {
+    "id": "6896912a-919a-4e26-9ceb-aefcd6216081",
+    "section": "certifications",
+    "content": {
+      "title": "Store, Process, and Manage Data on Google Cloud - Console Skill Badge",
+      "organization": "Google",
+      "date": "2026-10",
+      "url": "https://www.credly.com/badges/6896912a-919a-4e26-9ceb-aefcd6216081/linked_in_profile"
+    }
+  },
+  {
+    "id": "4c6d45df-5ed4-4252-aded-feda6fedc046",
+    "section": "certifications",
+    "content": {
+      "title": "Implement Speech and Language Solutions with Pre-trained APIs",
+      "organization": "Google",
+      "date": "2026-10",
+      "url": "https://www.credly.com/badges/4c6d45df-5ed4-4252-aded-feda6fedc046/linked_in_profile"
+    }
+  },
+  {
+    "id": "c7f6917b-505b-4948-b5b5-d72251cae8bb",
+    "section": "certifications",
+    "content": {
+      "title": "Explore Generative AI with the Vertex AI Gemini API Skill Badge",
+      "organization": "Google",
+      "date": "2026-10",
+      "url": "https://www.credly.com/badges/c7f6917b-505b-4948-b5b5-d72251cae8bb/linked_in_profile"
+    }
+  },
+  {
+    "id": "5f928d9d-50b2-4fa3-911f-81a55f981875",
+    "section": "certifications",
+    "content": {
+      "title": "Develop AI-Powered Prototypes in Google AI Studio",
+      "organization": "Google",
+      "date": "2026-10",
+      "url": "https://www.credly.com/badges/5f928d9d-50b2-4fa3-911f-81a55f981875/linked_in_profile"
+    }
+  },
+  {
+    "id": "324e5f28-2490-4279-8318-2ff48d194a40",
+    "section": "certifications",
+    "content": {
+      "title": "Create Your First Gemini Enterprise Application",
+      "organization": "Google",
+      "date": "2026-10",
+      "url": "https://www.credly.com/badges/324e5f28-2490-4279-8318-2ff48d194a40/linked_in_profile"
+    }
+  },
+  {
+    "id": "688962e7-1e8b-4bc1-946a-ca80b4231d55",
+    "section": "certifications",
+    "content": {
+      "title": "Configure Service Accounts and IAM Roles for Google Cloud Skill Badge",
+      "organization": "Google",
+      "date": "2026-10",
+      "url": "https://www.credly.com/badges/688962e7-1e8b-4bc1-946a-ca80b4231d55/linked_in_profile"
+    }
+  },
+  {
+    "id": "d05458f7-a9c9-4103-8b53-b1347aa874d4",
+    "section": "certifications",
+    "content": {
+      "title": "Build a Website on Google Cloud Skill Badge",
+      "organization": "Google",
+      "date": "2026-10",
+      "url": "https://www.credly.com/badges/d05458f7-a9c9-4103-8b53-b1347aa874d4/linked_in_profile"
+    }
+  },
+  {
+    "id": "dcdb0a51-4028-4a04-8cf0-c900469b73a1",
+    "section": "certifications",
+    "content": {
+      "title": "Analyze Images with the Cloud Vision API Skill Badge",
+      "organization": "Google",
+      "date": "2026-10",
+      "url": "https://www.credly.com/badges/dcdb0a51-4028-4a04-8cf0-c900469b73a1/linked_in_profile"
+    }
+  },
+  {
     "id": "graphics",
     "section": "certifications",
     "content": {

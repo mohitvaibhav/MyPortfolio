@@ -163,7 +163,7 @@ export function timelineItems(data) {
     )
     .join("");
 }
-export function itemDetail(i) {
+export function itemDetail(i, kind) {
   return `<article class="detail-item">${i.photo ? `<img class="detail-thumb" src="${mediaUrl(i.photo)}" alt="" loading="lazy">` : ""}<div class="metadata">${esc([i.category || i.organization, shortDate(i.date || i.start) + (i.start ? " – " + (shortDate(i.end) || "Present") : "")].filter(Boolean).join(" · "))}</div><h3>${esc(i.title)}</h3>${i.role ? "<strong>" + esc(i.role) + "</strong>" : ""}${[
     "summary",
     "body",
@@ -175,7 +175,7 @@ export function itemDetail(i) {
     .map((k) => "<p>" + esc(i[k]) + "</p>")
     .join(
       "",
-    )}<div class="tags">${tags(i.stack || i.interests)}</div>${(i.documents || []).map((id, n) => `<button class="button small" data-doc="${mediaUrl(id)}" data-title="${esc(i.title)}">Supporting PDF ${n + 1}</button>`).join("")}${i.document ? `<button class="button small" data-doc="${mediaUrl(i.document)}" data-title="${esc(i.title)}">${icon("file", 15)}Preview document</button> <a class="text-link" href="${mediaUrl(i.document)}?download" download>Download</a>` : ""}${i.url ? `<a class="text-link" href="${esc(i.url)}" target="_blank" rel="noreferrer">${icon("link", 15)}View resource</a>` : ""}</article>`;
+    )}<div class="tags">${tags(i.stack || i.interests)}</div>${(i.documents || []).map((id, n) => `<button class="button small" data-doc="${mediaUrl(id)}" data-title="${esc(i.title)}">Supporting PDF ${n + 1}</button>`).join("")}${i.document ? `<button class="button small" data-doc="${mediaUrl(i.document)}" data-title="${esc(i.title)}">${icon("file", 15)}Preview document</button> <a class="text-link" href="${mediaUrl(i.document)}?download" download>Download</a>` : ""}${i.url ? `<a class="text-link" href="${esc(i.url)}" target="_blank" rel="noreferrer">${icon("link", 15)}${kind === "certifications" ? "View credential" : "View resource"}</a>` : ""}</article>`;
 }
 export function sectionDetail(s, data) {
   if (s.kind === "timeline") {
@@ -193,9 +193,9 @@ export function sectionDetail(s, data) {
     );
   }
   if (s.kind === "skills")
-    return `<div class="constellation" data-stars aria-label="Interactive skill constellation"></div><div class="detail-grid">${s.items.map(itemDetail).join("")}</div>`;
+    return `<div class="constellation" data-stars aria-label="Interactive skill constellation"></div><div class="detail-grid">${s.items.map((item) => itemDetail(item, s.kind)).join("")}</div>`;
   return (
-    '<div class="detail-grid">' + s.items.map(itemDetail).join("") + "</div>"
+    '<div class="detail-grid">' + s.items.map((item) => itemDetail(item, s.kind)).join("") + "</div>"
   );
 }
 export function modules(data) {
@@ -206,15 +206,21 @@ export function modules(data) {
   );
   return `<section class="section directory" id="about"><div class="eyebrow"><span class="dash"></span>BACKGROUND</div><h2>Portfolio index</h2><div class="module-grid">${list.map((s) => `<a class="module" data-module="${esc(s.kind)}" href="/sections/${encodeURIComponent(s.id)}"><span class="module-icon">${icon(kindIcon[s.kind] || "grid", 21)}</span><span>${esc(s.title)}</span><canvas class="module-object" aria-hidden="true" width="94" height="72"></canvas>${icon("chevron", 15)}</a>`).join("")}</div></section>`;
 }
-export function contact(data) {
+export function contact(data, options = {}) {
   const s = getSection(data, "contact");
   if (!s?.items.length) return "";
   const p = who(data),
     i = s.items[0];
-  return `<section class="section contact-box" id="contact"><div><div class="eyebrow"><span class="dash"></span>${esc(s.title.toUpperCase())}</div><h2>${esc(i.title)}</h2><p>${esc(i.summary || "")}</p>${p.email ? `<a class="text-link" href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : ""}<div class="socials">${links(p)}</div></div><button class="button primary" data-contact>${icon("mail", 17)}Send a message</button></section>`;
+  const messageButton = options.staticSite
+    ? (p.email ? `<a class="button primary" href="mailto:${esc(p.email)}">${icon("mail", 17)}Email me</a>` : "")
+    : `<button class="button primary" data-contact>${icon("mail", 17)}Send a message</button>`;
+  return `<section class="section contact-box" id="contact"><div><div class="eyebrow"><span class="dash"></span>${esc(s.title.toUpperCase())}</div><h2>${esc(i.title)}</h2><p>${esc(i.summary || "")}</p>${p.email ? `<a class="text-link" href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : ""}<div class="socials">${links(p)}</div></div>${messageButton}</section>`;
 }
-export function footer(data) {
-  return `<footer><span>${esc(who(data).title)} · Portfolio</span>${who(data).sample ? "<span>Fictional sample portfolio</span>" : ""}<button class="footer-share" data-qr>Share QR code</button><a href="/admin">Owner studio</a></footer>`;
+export function footer(data, options = {}) {
+  const destination = options.repository
+    ? `<a href="${esc(options.repository)}">GitHub repository</a>`
+    : '<a href="/admin">Owner studio</a>';
+  return `<footer><span>${esc(who(data).title)} · Portfolio</span>${who(data).sample ? "<span>Fictional sample portfolio</span>" : ""}<button class="footer-share" data-qr>Share QR code</button>${destination}</footer>`;
 }
 export function dock(data) {
   const defs = [
